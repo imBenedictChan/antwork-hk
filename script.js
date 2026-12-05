@@ -63,17 +63,17 @@
             ? 0
             : (Math.sin(cx * 0.008 + cy * 0.006 - time * 0.0009) + 1) * 0.5;
 
-          const baseAlpha = 0.032 + wave * 0.022;
+          const baseAlpha = 0.045 + wave * 0.03;
           const activeAlpha = influence * 0.34;
 
           drawHex(cx, cy, hexRadius - 1.5);
           if (influence > 0.05) {
-            ctx.strokeStyle = `rgba(0, 229, 255, ${(baseAlpha + activeAlpha).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${(baseAlpha + activeAlpha).toFixed(3)})`;
             ctx.lineWidth = 1 + influence * 0.7;
-            ctx.fillStyle = `rgba(0, 229, 255, ${(influence * 0.05).toFixed(3)})`;
+            ctx.fillStyle = `rgba(2, 132, 199, ${(influence * 0.055).toFixed(3)})`;
             ctx.fill();
           } else {
-            ctx.strokeStyle = `rgba(229, 229, 229, ${baseAlpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(65, 64, 66, ${baseAlpha.toFixed(3)})`;
             ctx.lineWidth = 0.8;
           }
           ctx.stroke();
