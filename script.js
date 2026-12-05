@@ -68,9 +68,9 @@
 
           drawHex(cx, cy, hexRadius - 1.5);
           if (influence > 0.05) {
-            ctx.strokeStyle = `rgba(0, 140, 168, ${(baseAlpha + activeAlpha).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${(baseAlpha + activeAlpha).toFixed(3)})`;
             ctx.lineWidth = 1 + influence * 0.7;
-            ctx.fillStyle = `rgba(0, 140, 168, ${(influence * 0.055).toFixed(3)})`;
+            ctx.fillStyle = `rgba(2, 132, 199, ${(influence * 0.055).toFixed(3)})`;
             ctx.fill();
           } else {
             ctx.strokeStyle = `rgba(65, 64, 66, ${baseAlpha.toFixed(3)})`;
