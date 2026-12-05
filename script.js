@@ -393,7 +393,7 @@
   const copyBtn = document.getElementById('copy-email');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'hello@antwork.hk';
+      const email = copyBtn.dataset.email || 'info@antwork.hk';
       try {
         await navigator.clipboard.writeText(email);
         copyBtn.textContent = 'Copied';
@@ -430,13 +430,13 @@
       const body = encodeURIComponent(
         `Hi Antwork Team,\n\nName: ${name}\nEmail: ${email}\nFocus Area: ${topic}\n\nProject Brief:\n${brief}\n`
       );
-      window.location.href = `mailto:hello@antwork.hk?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:info@antwork.hk?subject=${subject}&body=${body}`;
 
       if (formStatus) {
         formStatus.textContent =
-          'Draft opened in your email app. You can also write directly to hello@antwork.hk.';
+          'Draft opened in your email app. You can also write directly to info@antwork.hk.';
       }
-      showToast('TRANSMITTING TO hello@antwork.hk');
+      showToast('TRANSMITTING TO info@antwork.hk');
     });
   }
 
