@@ -410,7 +410,7 @@
   const copyBtn = document.getElementById('copy-email');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'info@antwork.hk';
+      const email = copyBtn.dataset.email || 'info.address@antwork.hk';
       try {
         await navigator.clipboard.writeText(email);
         copyBtn.textContent = 'Copied';
@@ -458,7 +458,7 @@
       const btnLabel = submitBtn ? submitBtn.querySelector('span') : null;
       if (submitBtn) submitBtn.disabled = true;
       if (btnLabel) btnLabel.textContent = 'Transmitting...';
-      if (formStatus) formStatus.textContent = 'Sending your inquiry directly to info@antwork.hk...';
+      if (formStatus) formStatus.textContent = 'Sending your inquiry directly to info.address@antwork.hk...';
 
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
@@ -487,16 +487,16 @@
             formStatus.textContent =
               'Inquiry received — thank you. Our engineering team will reply within 1 business day.';
           }
-          showToast('INQUIRY SENT // info@antwork.hk');
+          showToast('INQUIRY SENT // info.address@antwork.hk');
         } else {
           throw new Error(result.message || 'Submission failed');
         }
       } catch {
         if (formStatus) {
           formStatus.textContent =
-            'Could not send automatically. Please email info@antwork.hk directly.';
+            'Could not send automatically. Please email info.address@antwork.hk directly.';
         }
-        showToast('SEND FAILED — EMAIL info@antwork.hk');
+        showToast('SEND FAILED — EMAIL info.address@antwork.hk');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (btnLabel) btnLabel.textContent = 'Send Project Inquiry';
