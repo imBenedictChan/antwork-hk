@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antwork.hk — Version 3 Style Selector Preview</title>
+  <meta name="theme-color" content="#E5E5E5" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link id="theme-stylesheet" rel="stylesheet" href="styles-blueprint.css" />
+
+  <!-- Isolated Floating Style Switcher Bar (Preview Only) -->
+  <style>
+    .style-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(34, 33, 35, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(241, 242, 242, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+      font-family: 'JetBrains Mono', monospace;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+    .style-dock-label {
+      color: #B6B7B9;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 0 8px 0 10px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .style-dock button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #E5E5E5;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .style-dock button:hover {
+      background: rgba(241, 242, 242, 0.12);
+      color: #FFFFFF;
+    }
+    .style-dock button.is-active {
+      background: #F1F2F2;
+      color: #2B2A2C;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <canvas id="hex-canvas" class="hex-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-bottom" aria-hidden="true"></div>
+
+  <!-- Header Masthead with Large Official ANTWORK Logo -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand brand-masthead" aria-label="Antwork.hk Home">
+        <img
+          src="assets/antwork-logo-dark.png"
+          alt="ANTWORK — Think Deep · Act Right"
+          class="header-logo-large"
+          width="190"
+          height="156"
+        />
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#work"><span class="nav-idx">01</span> About Us</a>
+          <a href="#contact"><span class="nav-idx">02</span> Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm">
+            <span>Inquiry</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#work">01 // About Us</a>
+        <a href="#contact">02 // Contact Us</a>
+        <a href="#contact" class="btn btn-primary">Inquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Section 01: About Us & Case Studies -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header v2-intro-header reveal">
+          <span class="section-index">01 // About Us</span>
+          <h1 class="section-title v2-brand-heading">ANTWORK</h1>
+          <p class="v2-lead">
+            Specialized IoT/RFID engineering, technical consultancy and business process engineering in Hong Kong. We combine real-time RFID and <strong>agentic AI</strong> to resolve daily operational bottlenecks like stock gaps, cold-chain alerts, and dispatch delays.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <article class="glass-card work-card spotlight-card reveal" data-project="portal" tabindex="0" role="button" aria-label="Open details for Smart Warehouse UHF RFID Portal">
+            <div class="work-thumb">
+              <img src="assets/field-warehouse-rfid.jpg" alt="UHF RFID warehouse portal dock bay" width="1376" height="768" loading="lazy" />
+              <span class="work-site-tag">3PL Logistics Hub</span>
+            </div>
+            <div class="work-card-body">
+              <div class="work-card-meta">
+                <span class="work-index">CASE // 01</span>
+                <span class="work-category">UHF RFID · Logistics</span>
+              </div>
+              <h3>Smart Warehouse UHF RFID Portal</h3>
+              <p>
+                Engineered a 4-antenna dock-door interrogation portal with photoelectric triggers and phase-angle filtering to automate pallet dispatch without slowing forklift flow.
+              </p>
+              <div class="work-card-foot">
+                <span class="work-tags">EPC Gen2 · LLRP · WMS API</span>
+                <span class="work-link">Inspect Dossier →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card work-card spotlight-card reveal" data-project="coldchain" tabindex="0" role="button" aria-label="Open details for Cold-Chain IoT Telemetry Network">
+            <div class="work-thumb">
+              <img src="assets/field-coldchain-iot.jpg" alt="Wireless IoT sensor installed in cold-chain facility" width="1376" height="768" loading="lazy" />
+              <span class="work-site-tag">Cold Storage &amp; Distribution</span>
+            </div>
+            <div class="work-card-body">
+              <div class="work-card-meta">
+                <span class="work-index">CASE // 02</span>
+                <span class="work-category">IoT · Edge &amp; Cloud</span>
+              </div>
+              <h3>Cold-Chain IoT Telemetry Network</h3>
+              <p>
+                Designed a low-power BLE &amp; LoRaWAN environmental monitoring network with flash store-and-forward buffering and automated MQTT excursion alerts.
+              </p>
+              <div class="work-card-foot">
+                <span class="work-tags">BLE 5.0 · LoRaWAN · MQTT</span>
+                <span class="work-link">Inspect Dossier →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card work-card spotlight-card reveal" data-project="rfaudit" tabindex="0" role="button" aria-label="Open details for Multi-Site Retail RF Audit &amp; Re-Architecture">
+            <div class="work-thumb">
+              <img src="assets/field-retail-asset.jpg" alt="Handheld UHF RFID stock counting in retail backroom" width="1376" height="768" loading="lazy" />
+              <span class="work-site-tag">Multi-Store Retail</span>
+            </div>
+            <div class="work-card-body">
+              <div class="work-card-meta">
+                <span class="work-index">CASE // 03</span>
+                <span class="work-category">Consulting · RF Audit</span>
+              </div>
+              <h3>Multi-Site Retail RF Audit &amp; Re-Architecture</h3>
+              <p>
+                Diagnosed stray-read interference and metal-fixture reflections across high-density retail storerooms, delivering a standardized rollout playbook.
+              </p>
+              <div class="work-card-foot">
+                <span class="work-tags">RF Survey · Rollout · SOP</span>
+                <span class="work-link">Inspect Dossier →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-index">02 // Contact Us</span>
+          <h2 class="section-title">Have an RF or IoT challenge? Let’s scope it properly.</h2>
+
+          <div class="contact-methods">
+            <div class="contact-item">
+              <span class="contact-label">DIRECT CHANNEL</span>
+              <div class="email-row">
+                <a href="mailto:info.address@antwork.hk" class="contact-link">info.address@antwork.hk</a>
+                <button type="button" class="copy-btn" id="copy-email" data-email="info.address@antwork.hk">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">INSTANT MESSAGING</span>
+              <div class="messaging-links">
+                <a href="https://wa.me/85292727817" target="_blank" rel="noopener noreferrer" class="msg-pill msg-whatsapp" aria-label="Chat with Antwork on WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m5.81 13.97c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4Z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+                <a href="https://line.me/R/ti/p/~85292727817" target="_blank" rel="noopener noreferrer" class="msg-pill msg-line" aria-label="Chat with Antwork on LINE">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+                  </svg>
+                  <span>LINE</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">TYPICAL FIRST STEP</span>
+              <span class="contact-value">30-minute technical discovery call or on-site Hong Kong facility walkthrough</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form reveal" id="project-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="6cb6d8ac-2733-4427-b2bc-c53257b162c2" />
+          <input type="hidden" name="from_name" value="Antwork.hk Website" />
+          <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+          <div class="form-group">
+            <label for="client-name">Your Name</label>
+            <input id="client-name" name="name" type="text" placeholder="Alex Wong" required />
+          </div>
+
+          <div class="form-group">
+            <label for="client-email">Work Email</label>
+            <input id="client-email" name="email" type="email" placeholder="alex@company.com" required />
+          </div>
+
+          <fieldset class="form-group">
+            <legend>How can we help?</legend>
+            <div class="topic-pills">
+              <label class="topic-pill"><input type="radio" name="topic" value="RF Site Survey & Feasibility PoC" checked /><span>RF Survey &amp; PoC</span></label>
+              <label class="topic-pill"><input type="radio" name="topic" value="RFID System Engineering" /><span>RFID Engineering</span></label>
+              <label class="topic-pill"><input type="radio" name="topic" value="IoT Architecture & Prototyping" /><span>IoT &amp; Edge Systems</span></label>
+              <label class="topic-pill"><input type="radio" name="topic" value="Ongoing Advisory Retainer" /><span>Advisory Retainer</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="project-brief">Site Environment &amp; Goals</label>
+            <textarea id="project-brief" name="brief" rows="4" placeholder="Share your facility type (warehouse, cold room, retail, factory), what you need to track or sense, and your target timeline..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span>Send Project Inquiry</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">
+              Delivered directly to info.address@antwork.hk — we reply within 1 business day.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a href="#top" aria-label="Back to top">
+          <img src="assets/antwork-logo-light.png" alt="Antwork — Think Deep · Act Right" class="footer-logo-img" width="148" height="121" />
+        </a>
+      </div>
+      <div class="footer-meta">
+        <p>© 2026 Antwork.hk. All rights reserved.</p>
+        <p class="mono-meta">THINK DEEP · ACT RIGHT · HONG KONG SAR</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Dossier Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="work-index" id="modal-index">CASE // 01</span>
+          <span class="work-category" id="modal-category">UHF RFID · Logistics</span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close technical dossier">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-banner" id="modal-banner"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <a href="#contact" class="btn btn-primary btn-sm" id="modal-cta">Discuss a Similar Project</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating Style Selector Dock -->
+  <nav class="style-dock" aria-label="Theme style selector">
+    <span class="style-dock-label">STYLE:</span>
+    <button type="button" data-css="styles.css">v3 Base</button>
+    <button type="button" data-css="styles-blueprint.css" class="is-active">A · Swiss Blueprint</button>
+    <button type="button" data-css="styles-titanium.css">B · Titanium Split</button>
+    <button type="button" data-css="styles-aero.css">C · Aero Glass</button>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const link = document.getElementById('theme-stylesheet');
+      const buttons = document.querySelectorAll('.style-dock button[data-css]');
+      const params = new URLSearchParams(window.location.search);
+      const map = {
+        base: 'styles.css',
+        blueprint: 'styles-blueprint.css',
+        titanium: 'styles-titanium.css',
+        aero: 'styles-aero.css',
+      };
+
+      function applyTheme(cssFile) {
+        link.setAttribute('href', cssFile);
+        buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.css === cssFile));
+      }
+
+      const initial = map[params.get('style')];
+      if (initial) applyTheme(initial);
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.css));
+      });
+    })();
+  </script>
+</body>
+</html>
