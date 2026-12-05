@@ -213,6 +213,11 @@ h1, h2, h3, h4 {
   max-width: 76ch;
 }
 
+.v2-brand-heading {
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
 .v2-lead {
   margin: 16px 0 0;
   font-size: clamp(1.02rem, 1.35vw, 1.14rem);
