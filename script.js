@@ -439,6 +439,10 @@
       const accessKey = form.elements.access_key ? form.elements.access_key.value : '';
       const botcheck = form.elements.botcheck ? form.elements.botcheck.checked : false;
 
+      if (botcheck) {
+        return;
+      }
+
       if (!name || !email || !brief) {
         if (formStatus) {
           formStatus.textContent = 'Please fill in your name, email, and a short project brief.';
@@ -476,7 +480,6 @@
             email,
             focus_area: topic,
             message: brief,
-            botcheck,
           }),
         });
 
