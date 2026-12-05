@@ -209,6 +209,23 @@ h1, h2, h3, h4 {
   font-size: 1.02rem;
 }
 
+.v2-intro-header {
+  max-width: 76ch;
+}
+
+.v2-lead {
+  margin: 16px 0 0;
+  font-size: clamp(1.02rem, 1.35vw, 1.14rem);
+  line-height: 1.65;
+  color: var(--platinum);
+  opacity: 0.92;
+}
+
+.v2-lead strong {
+  color: var(--vapor);
+  font-weight: 600;
+}
+
 /* Glass Cards & Interactive Spotlight */
 .glass-card {
   position: relative;
