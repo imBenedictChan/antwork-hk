@@ -253,45 +253,55 @@
       category: 'UHF RFID · Logistics',
       title: 'Smart Warehouse UHF RFID Portal',
       topic: 'RFID System Engineering',
+      image: 'assets/field-warehouse-rfid.jpg',
+      alt: 'UHF RFID portal gate in logistics dock bay',
+      environment: 'High-throughput 3PL distribution dock with adjacent metal racking and dense mixed-SKU pallet staging.',
       challenge:
         'High-velocity dispatch lanes suffered from manual barcode bottlenecks and stray reads from adjacent staging pallets stacked next to dock doors.',
       approach:
-        'Designed a 4-antenna circularly polarized UHF portal paired with photoelectric trigger gates and an edge-level RSSI + phase-angle filter to isolate inbound/outbound pallet direction.',
+        'Designed a 4-antenna circularly polarized UHF portal (HK 920–925 MHz) paired with photoelectric trigger gates and an edge-level RSSI + phase-angle filter to isolate inbound/outbound pallet direction.',
       outcome:
         'Achieved 99.4% read accuracy across mixed-SKU cartons at normal forklift speed and eliminated manual dock-side scanning.',
-      stack: ['UHF 860–960 MHz', 'EPC Gen2', 'LLRP', 'Edge Filtering', 'WMS REST API'],
+      stack: ['UHF 920–925 MHz HK', 'EPC Gen2v2', 'LLRP', 'Phase/RSSI Filtering', 'WMS REST API'],
     },
     coldchain: {
       index: 'CASE // 02',
       category: 'IoT · Edge & Cloud',
       title: 'Cold-Chain IoT Telemetry Network',
       topic: 'IoT Architecture & Prototyping',
+      image: 'assets/field-coldchain-iot.jpg',
+      alt: 'Wireless IoT environmental sensor mounted in cold storage aisle',
+      environment: 'Multi-zone refrigerated storage (-20°C to +8°C) with stainless-steel racking and insulated doors that attenuate standard Wi-Fi.',
       challenge:
         'Temperature-sensitive shipments relied on manual USB logger downloads after delivery, delaying excursion detection and creating heavy compliance paperwork.',
       approach:
-        'Architected ultra-low-power BLE & LoRaWAN sensor nodes reporting to ruggedized edge gateways with local flash buffering and TLS-secured MQTT pipelines.',
+        'Architected ultra-low-power BLE & LoRaWAN (AS923) sensor nodes reporting to ruggedized DIN-rail edge gateways with local flash buffering and TLS-secured MQTT pipelines.',
       outcome:
         'Cut compliance reporting overhead by 60% and enabled sub-minute excursion alerts across transit hubs and cold storage rooms.',
-      stack: ['BLE 5.0', 'LoRaWAN', 'ESP32 Firmware', 'MQTT / TLS', 'Alert Dashboard'],
+      stack: ['BLE 5.0', 'LoRaWAN AS923', 'IP67 -30°C Nodes', 'MQTT / TLS 1.3', 'HACCP Alert Dashboard'],
     },
     rfaudit: {
       index: 'CASE // 03',
-      category: 'Consulting · Architecture',
+      category: 'Consulting · RF Audit',
       title: 'Multi-Site Retail RF Audit & Re-Architecture',
-      topic: 'RF Audit / Technical Consulting',
+      topic: 'RF Site Survey & Feasibility PoC',
+      image: 'assets/field-retail-asset.jpg',
+      alt: 'Operator using handheld UHF RFID reader in modern stockroom',
+      environment: 'High-density urban retail backrooms and display floors with metallic fixtures and tight adjacent stock zones.',
       challenge:
         'A multi-store retail RFID pilot experienced false inventory counts caused by metallic shelving reflections and mismatched high-gain reader configurations.',
       approach:
-        'Conducted on-site spectrum & read-zone mapping, switched to tuned on-metal/compact inlays where needed, and simplified the antenna matrix with standardized power profiles.',
+        'Conducted on-site spectrum & read-zone mapping, switched to tuned on-metal/compact inlays where needed, and simplified the reader & handheld workflow with standardized power profiles.',
       outcome:
         'Resolved cross-zone stray reads and reduced per-store hardware BOM by 28% with a repeatable rollout playbook.',
-      stack: ['RF Site Survey', 'Spectrum Audit', 'Inlay Benchmarking', 'BOM Optimization', 'Rollout SOP'],
+      stack: ['On-Site RF Survey', 'Spectrum Audit', 'Inlay Benchmarking', 'BOM Optimization', 'Rollout SOP'],
     },
   };
 
   const modal = document.getElementById('project-modal');
   const modalIndex = document.getElementById('modal-index');
   const modalCategory = document.getElementById('modal-category');
+  const modalBanner = document.getElementById('modal-banner');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
@@ -308,8 +318,15 @@
 
     modalIndex.textContent = project.index;
     modalCategory.textContent = project.category;
+    if (modalBanner) {
+      modalBanner.innerHTML = `<img src="${project.image}" alt="${project.alt}" />`;
+    }
     modalTitle.textContent = project.title;
     modalBody.innerHTML = `
+      <div class="modal-section">
+        <h4>Site Environment</h4>
+        <p>${project.environment}</p>
+      </div>
       <div class="modal-section">
         <h4>The Challenge</h4>
         <p>${project.challenge}</p>
@@ -323,7 +340,7 @@
         <p>${project.outcome}</p>
       </div>
       <div class="modal-section">
-        <h4>Key Technologies</h4>
+        <h4>Hardware &amp; Protocol Stack</h4>
         <div class="modal-stack">
           ${project.stack.map((item) => `<span>${item}</span>`).join('')}
         </div>
