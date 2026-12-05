@@ -254,8 +254,8 @@
       title: 'Smart Warehouse UHF RFID Portal',
       topic: 'RFID System Engineering',
       image: 'assets/field-warehouse-rfid.jpg',
-      alt: 'UHF RFID portal gate in Hong Kong logistics dock bay',
-      environment: 'High-throughput 3PL distribution dock in Hong Kong with adjacent metal racking and dense mixed-SKU pallet staging.',
+      alt: 'UHF RFID portal gate in logistics dock bay',
+      environment: 'High-throughput 3PL distribution dock with adjacent metal racking and dense mixed-SKU pallet staging.',
       challenge:
         'High-velocity dispatch lanes suffered from manual barcode bottlenecks and stray reads from adjacent staging pallets stacked next to dock doors.',
       approach:
