@@ -407,16 +407,20 @@
     });
   }
 
-  /* 9. Contact Form -> Mailto Composer */
+  /* 9. Contact Form -> Direct Web3Forms Submission */
   const form = document.getElementById('project-form');
   const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
       const topic = form.elements.topic.value;
       const brief = form.elements.brief.value.trim();
+      const accessKey = form.elements.access_key ? form.elements.access_key.value : '';
+      const botcheck = form.elements.botcheck ? form.elements.botcheck.checked : false;
 
       if (!name || !email || !brief) {
         if (formStatus) {
@@ -426,17 +430,60 @@
         return;
       }
 
-      const subject = encodeURIComponent(`[Antwork.hk] ${topic} — ${name}`);
-      const body = encodeURIComponent(
-        `Hi Antwork Team,\n\nName: ${name}\nEmail: ${email}\nFocus Area: ${topic}\n\nProject Brief:\n${brief}\n`
-      );
-      window.location.href = `mailto:info@antwork.hk?subject=${subject}&body=${body}`;
-
-      if (formStatus) {
-        formStatus.textContent =
-          'Draft opened in your email app. You can also write directly to info@antwork.hk.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (formStatus) {
+          formStatus.textContent = 'Please enter a valid work email address.';
+        }
+        showToast('INVALID EMAIL FORMAT');
+        return;
       }
-      showToast('TRANSMITTING TO info@antwork.hk');
+
+      const btnLabel = submitBtn ? submitBtn.querySelector('span') : null;
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Transmitting...';
+      if (formStatus) formStatus.textContent = 'Sending your inquiry directly to info@antwork.hk...';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `[Antwork.hk] ${topic} — ${name}`,
+            from_name: 'Antwork.hk Website',
+            replyto: email,
+            name,
+            email,
+            focus_area: topic,
+            message: brief,
+            botcheck,
+          }),
+        });
+
+        const result = await response.json();
+        if (response.ok && result.success) {
+          form.reset();
+          if (formStatus) {
+            formStatus.textContent =
+              'Inquiry received — thank you. Our engineering team will reply within 1 business day.';
+          }
+          showToast('INQUIRY SENT // info@antwork.hk');
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch {
+        if (formStatus) {
+          formStatus.textContent =
+            'Could not send automatically. Please email info@antwork.hk directly.';
+        }
+        showToast('SEND FAILED — EMAIL info@antwork.hk');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Send Project Inquiry';
+      }
     });
   }
 
